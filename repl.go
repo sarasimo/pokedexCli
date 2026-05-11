@@ -1,10 +1,7 @@
 package main
 
 import (
-	"encoding/json"
 	"fmt"
-	"io"
-	"net/http"
 	"os"
 	"strings"
 )
@@ -40,12 +37,12 @@ func commandMap(cfg *mapConfig) error {
 		url = cfg.next
 	}
 
-	return printAreas(url, cfg)
+	return displayMapResults(url, cfg)
 
 }
 
 func commandMapB(cfg *mapConfig) error {
-	
+
 	if cfg.previous == "" {
 		if cfg.next != "" {
 			fmt.Println("You are on the first Page")
@@ -55,43 +52,29 @@ func commandMapB(cfg *mapConfig) error {
 		return nil
 
 	} else {
-		return printAreas(cfg.previous, cfg)
+		return displayMapResults(cfg.previous, cfg)
 	}
-
-	
 
 }
 
-func printAreas(url string, cfg *mapConfig) error {
-	res, err := http.Get(url)
+func displayMapResults(url string, cfg *mapConfig) error {
+
+	resData, err := cfg.client.RequestAreas(url)
 	if err != nil {
-		return fmt.Errorf("Request error: %s", err)
+		return err
 	}
 
-	defer res.Body.Close()
-
-	body, err := io.ReadAll(res.Body)
-	if err != nil {
-		return fmt.Errorf("ReadAll error: %s", err)
-	}
-	//println(string(body))
-
-	var areaRes mapReply
-	err = json.Unmarshal(body, &areaRes)
-	if err != nil {
-		return fmt.Errorf("Unmarshal error: %s", err)
-	}
-
-	cfg.previous = areaRes.Previous
-	cfg.next = areaRes.Next
+	cfg.next = resData.Next
+	cfg.previous = resData.Previous
 
 	fmt.Println("----------------------------------------")
-	areas := areaRes.Results
+	areas := resData.Results
 	for _, area := range areas {
 		fmt.Println(area.Name)
 	}
 
 	return nil
+
 }
 
 func getCommands() map[string]cliCommand {

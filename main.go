@@ -4,14 +4,19 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"time"
 
+	"github.com/sarasimo/pokedexCli/internal/pokeapi"
+	//"time"
 )
 
 func main() {
 
 	scanner := bufio.NewScanner(os.Stdin)
 	cliCommands := getCommands()
-	cfg := mapConfig{}
+	cfg := mapConfig{
+		client: pokeapi.NewClient(10*time.Second, 10*time.Second),
+	}
 
 	for {
 		fmt.Print("Pokedex >")

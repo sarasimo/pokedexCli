@@ -1,16 +1,8 @@
 package main
 
-//import "net"
+import "github.com/sarasimo/pokedexCli/internal/pokeapi"
 
-type mapReply struct {
-	Count    int    `json:"count"`
-	Next     string `json:"next"`
-	Previous string `json:"previous"`
-	Results  []struct {
-		Name string `json:"name"`
-		URL  string `json:"url"`
-	} `json:"results"`
-}
+//import "net"
 
 type cliCommand struct {
 	name        string
@@ -21,4 +13,5 @@ type cliCommand struct {
 type mapConfig struct {
 	next     string
 	previous string
+	client pokeapi.Client
 }
