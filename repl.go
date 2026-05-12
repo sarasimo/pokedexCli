@@ -14,13 +14,13 @@ func cleanInput(text string) []string {
 	return words
 }
 
-func commandExit(*mapConfig) error {
+func commandExit(*mapConfig,  string) error {
 	fmt.Println("Closing the Pokedex... Goodbye!")
 	os.Exit(0)
 	return nil
 }
 
-func commandHelp(*mapConfig) error {
+func commandHelp(*mapConfig,  string) error {
 	commands := getCommands()
 	fmt.Println("Welcome to the Pokedex!\nUsage:")
 	for k, v := range commands {
@@ -29,7 +29,7 @@ func commandHelp(*mapConfig) error {
 	return nil
 }
 
-func commandMap(cfg *mapConfig) error {
+func commandMap(cfg *mapConfig, param string) error {
 	var url string
 	if cfg.next == "" {
 		url = "https://pokeapi.co/api/v2/location-area/"
@@ -41,7 +41,7 @@ func commandMap(cfg *mapConfig) error {
 
 }
 
-func commandMapB(cfg *mapConfig) error {
+func commandMapB(cfg *mapConfig, param string) error {
 
 	if cfg.previous == "" {
 		if cfg.next != "" {
@@ -55,6 +55,21 @@ func commandMapB(cfg *mapConfig) error {
 		return displayMapResults(cfg.previous, cfg)
 	}
 
+}
+
+func commandExplore(cfg *mapConfig, param string) error{
+	fullUrl := "https://pokeapi.co/api/v2/location-area/"+param
+	resData, err := cfg.client.RequestAreaInfo(fullUrl)
+	if err != nil {
+		return err
+	}
+
+	pokeEncounters := resData.PokemonEncounters
+	for _, encounter := range pokeEncounters {
+		fmt.Println(encounter.Pokemon.Name)
+	}
+
+	return nil
 }
 
 func displayMapResults(url string, cfg *mapConfig) error {
@@ -99,5 +114,11 @@ func getCommands() map[string]cliCommand {
 			description: "Displays previous page of locations",
 			callback:    commandMapB,
 		},
+		"explore": {
+			name: 		 "explore <location-name>",
+			description: "Displays the pokemon in the given location",
+			callback: 	 commandExplore,
+		},
+
 	}
 }

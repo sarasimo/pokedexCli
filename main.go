@@ -25,9 +25,14 @@ func main() {
 			inputSlice := cleanInput(inputStr)
 
 			userCmd := inputSlice[0]
+			userParam := ""
+			if len(inputSlice) > 1 {
+				userParam = inputSlice[1]
+			}
+
 			command, ok := cliCommands[userCmd]
 			if ok {
-				err := command.callback(&cfg)
+				err := command.callback(&cfg, userParam)
 				if err != nil {
 					fmt.Println(err)
 				}

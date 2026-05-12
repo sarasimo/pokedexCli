@@ -7,7 +7,7 @@ import "github.com/sarasimo/pokedexCli/internal/pokeapi"
 type cliCommand struct {
 	name        string
 	description string
-	callback    func(*mapConfig) error
+	callback    func(*mapConfig, string) error
 }
 
 type mapConfig struct {
