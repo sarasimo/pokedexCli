@@ -16,6 +16,7 @@ func main() {
 	cliCommands := getCommands()
 	cfg := mapConfig{
 		client: pokeapi.NewClient(10*time.Second, 10*time.Second),
+		pokedex: map[string]pokeapi.PokemonReply{},
 	}
 
 	for {

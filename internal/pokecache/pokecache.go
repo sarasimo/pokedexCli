@@ -17,7 +17,7 @@ type Cache struct {
 }
 
 func NewCache(interval time.Duration) Cache {
-	fmt.Println("Creating new Cache")
+	//fmt.Println("Creating new Cache")
 	newCache := Cache{
 		entry: make(map[string]cacheEntry),
 		mu:    &sync.Mutex{},

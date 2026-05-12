@@ -14,4 +14,5 @@ type mapConfig struct {
 	next     string
 	previous string
 	client pokeapi.Client
+	pokedex map[string]pokeapi.PokemonReply
 }
